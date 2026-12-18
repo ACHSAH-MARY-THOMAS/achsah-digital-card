@@ -5,6 +5,7 @@ export const profile = {
   lastName: 'Thomas',
   fullName: 'Achsah Mary Thomas',
   title: 'Aspiring Software Developer',
+  quote: 'Let your mind be your weapon and your discipline be your strength.',
   email: 'achsahmarythomas09@gmail.com',
   portfolio: 'https://achsah-portfolio.vercel.app/',
   linkedin: 'https://www.linkedin.com/in/achsahmarythomas',
