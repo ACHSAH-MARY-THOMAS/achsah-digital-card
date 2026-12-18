@@ -8,7 +8,7 @@ export function buildVCard(): string {
   return [
     'BEGIN:VCARD',
     'VERSION:3.0',
-    `N:${escape(profile.lastName)};${escape(profile.firstNames)};;;`,
+    `N:${escape(profile.lastName)};${escape(`${profile.firstName} ${profile.middleName}`)};;;`,
     `FN:${escape(profile.fullName)}`,
     `TITLE:${escape(profile.title)}`,
     `EMAIL;TYPE=INTERNET:${profile.email}`,

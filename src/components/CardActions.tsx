@@ -2,24 +2,18 @@ import { Copy, Download, ExternalLink, Link, Share2, UserPlus } from 'lucide-rea
 import { QRCodeCanvas } from 'qrcode.react'
 import { useRef } from 'react'
 import { profile } from '../config/profile'
+import { cardUrl } from '../lib/cardUrl'
 import { downloadBlob } from '../lib/download'
 import { buildVCard } from '../lib/vcard'
 import { LinkedInIcon } from './LinkedInIcon'
 
-const NOT_ONLINE = 'Available once the card is online'
-
 const base =
-  'flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 text-center text-sm font-semibold transition-colors'
-const primary = `${base} bg-sky text-night hover:bg-white`
+  'flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 sm:px-4 text-center text-sm font-semibold transition-colors'
+const primary = `${base} bg-azure text-night hover:bg-white`
 const secondary = `${base} border border-white/20 bg-white/5 hover:bg-white/15`
 const icon = 'size-5 shrink-0'
 
-interface Props {
-  cardUrl: string | null
-  notify: (text: string) => void
-}
-
-export function CardActions({ cardUrl, notify }: Props) {
+export function CardActions({ notify }: { notify: (text: string) => void }) {
   const qrCanvas = useRef<HTMLCanvasElement>(null)
 
   async function copy(text: string, success: string) {
@@ -31,13 +25,9 @@ export function CardActions({ cardUrl, notify }: Props) {
     }
   }
 
-  function copyLink() {
-    if (!cardUrl) return notify(NOT_ONLINE)
-    return copy(cardUrl, 'Card link copied')
-  }
+  const copyLink = () => copy(cardUrl, 'Card link copied')
 
   async function share() {
-    if (!cardUrl) return notify(NOT_ONLINE)
     // Desktop browsers may have a share dialog too, but copying is more useful there.
     const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
     if (isTouchDevice && navigator.share) {
@@ -58,7 +48,6 @@ export function CardActions({ cardUrl, notify }: Props) {
   }
 
   function downloadQr() {
-    if (!cardUrl) return notify(NOT_ONLINE)
     qrCanvas.current?.toBlob((blob) => {
       if (!blob) return notify("Couldn't create the QR image")
       downloadBlob(blob, 'achsah-digital-card-qr.png')
@@ -67,7 +56,7 @@ export function CardActions({ cardUrl, notify }: Props) {
   }
 
   return (
-    <section aria-label="Actions" className="grid w-card max-w-full grid-cols-2 gap-3">
+    <section aria-label="Actions" className="grid w-full max-w-sm grid-cols-2 gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center">
       <button type="button" className={primary} onClick={saveContact}>
         <UserPlus aria-hidden className={icon} />
         Save contact
@@ -96,19 +85,17 @@ export function CardActions({ cardUrl, notify }: Props) {
         <Link aria-hidden className={icon} />
         Copy link
       </button>
-      {cardUrl && (
-        <div hidden>
-          <QRCodeCanvas
-            ref={qrCanvas}
-            value={cardUrl}
-            size={1024}
-            level="M"
-            marginSize={4}
-            fgColor="#0b1030"
-            bgColor="#ffffff"
-          />
-        </div>
-      )}
+      <div hidden>
+        <QRCodeCanvas
+          ref={qrCanvas}
+          value={cardUrl}
+          size={1024}
+          level="M"
+          marginSize={4}
+          fgColor="#02040f"
+          bgColor="#ffffff"
+        />
+      </div>
     </section>
   )
 }

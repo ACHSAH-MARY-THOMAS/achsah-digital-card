@@ -1,16 +1,15 @@
 import { CardActions } from '../components/CardActions'
 import { FlipCard } from '../components/FlipCard'
 import { useToast } from '../hooks/useToast'
-import { cardUrl } from '../lib/cardUrl'
 
 export function CardPage() {
   const { text, notify } = useToast()
 
   return (
     <>
-      <main className="flex min-h-svh flex-col items-center justify-center gap-5 px-4 py-6 lg:flex-row lg:gap-16">
+      <main className="flex min-h-svh flex-col items-center justify-center gap-4 px-4 py-4">
         <FlipCard />
-        <CardActions cardUrl={cardUrl} notify={notify} />
+        <CardActions notify={notify} />
       </main>
       <div
         role="status"

@@ -3,11 +3,8 @@
 
 @theme {
   --font-sans: 'Red Hat Display Variable', ui-sans-serif, system-ui, sans-serif;
-  --color-night: #151b40;
-  --color-panel: #2a3a80;
-  --color-sky: #9cc4ff;
-  /* Narrower on short screens, so the whole card stays in view. */
-  --spacing-card: clamp(17.5rem, 60svh, 23rem);
+  --color-night: #0a1030;
+  --color-azure: #12a5ff;
 }
 
 @layer base {
@@ -27,8 +24,37 @@
 }
 
 @layer components {
+  /* Portrait on phones, landscape on wider screens, always short enough to see whole. */
+  .card-size {
+    width: min(100%, 24rem);
+    container-type: inline-size;
+  }
+
+  .qr-scene {
+    aspect-ratio: 647 / 795;
+    container-type: inline-size;
+  }
+
+  .qr-frame {
+    padding: 3.5%;
+    border-radius: 10%;
+    border: 2px solid #2fb4ff;
+    background: #031a4d;
+    box-shadow:
+      0 0 14px rgb(18 165 255 / 0.65),
+      0 0 40px rgb(10 98 240 / 0.4);
+  }
+
+  .card-backdrop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    background: radial-gradient(120% 120% at 70% 35%, #020a24 0%, #01030f 55%, #020b2e 100%);
+  }
+
   .card-scene {
-    perspective: 1400px;
+    perspective: 3000px;
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
@@ -38,6 +64,7 @@
 
   .card-inner {
     display: grid;
+    aspect-ratio: 100 / 168;
     transform-style: preserve-3d;
     transition: transform 700ms cubic-bezier(0.4, 0.1, 0.2, 1);
   }
@@ -46,16 +73,25 @@
   .card-face {
     grid-area: 1 / 1;
     min-width: 0;
-    min-height: 33rem;
+    position: relative;
     border-radius: 1.5rem;
-    border: 1px solid rgb(156 196 255 / 0.28);
-    background: linear-gradient(155deg, #24337a 0%, #1b2557 45%, #171e49 100%);
+    box-shadow: 0 0 0 1px rgb(18 165 255 / 0.3);
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
   }
 
   .card-face-back {
     transform: rotateY(180deg);
+  }
+
+  @media (width >= 40rem) {
+    .card-size {
+      width: clamp(36rem, (100svh - 11.5rem) * 1.563, 64rem);
+      max-width: 100%;
+    }
+    .card-inner {
+      aspect-ratio: 1568 / 1003;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

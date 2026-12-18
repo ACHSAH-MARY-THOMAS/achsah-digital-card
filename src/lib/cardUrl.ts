@@ -1,24 +1,20 @@
-/** Returns a normalized URL, or null if it isn't one a visitor's phone could open. */
-export function toPublicUrl(value: string | undefined): string | null {
-  if (!value) return null
-  try {
-    const url = new URL(value)
-    const host = url.hostname
-    const isPrivate =
-      !host.includes('.') || // localhost, machine names, IPv6
-      host.endsWith('.localhost') ||
-      host.endsWith('.local') ||
-      /^(0|10|127|169\.254|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(host)
-    return /^https?:$/.test(url.protocol) && !isPrivate ? url.href : null
-  } catch {
-    return null
-  }
+import { profile } from '../config/profile'
+
+/** Path of the business card page. The first page shows only the QR code. */
+export const CARD_PATH = '/card'
+
+/** False for addresses a visitor's phone couldn't open, such as localhost. */
+function isPublicUrl(value: string | undefined): value is string {
+  if (!value || !URL.canParse(value)) return false
+  const { protocol, hostname } = new URL(value)
+  const isPrivate =
+    !hostname.includes('.') ||
+    /\.(localhost|local)$/.test(hostname) ||
+    /^(0|10|127|169\.254|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(hostname)
+  return /^https?:$/.test(protocol) && !isPrivate
 }
 
-/**
- * Address of the deployed card: the configured one, else the address the page
- * is open at. Null in local development with nothing configured.
- */
-export const cardUrl =
-  toPublicUrl(import.meta.env.VITE_PUBLIC_CARD_URL) ??
-  toPublicUrl(window.location.origin + window.location.pathname)
+const configured = import.meta.env.VITE_PUBLIC_CARD_URL
+
+/** Public address of the card page: what the permanent QR code opens. */
+export const cardUrl = new URL(CARD_PATH, isPublicUrl(configured) ? configured : profile.siteUrl).href
