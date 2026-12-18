@@ -2,7 +2,7 @@
 
 A two-sided digital business card, opened from one permanent QR code.
 
-1. `/` shows only the QR code. Phones scan it. On a laptop, click it to show its link.
+1. `/` shows only the QR code. Phones scan it. On a laptop, click it and its link appears on it.
 2. `/card` is the business card. Click or swipe to flip it.
 3. The QR code on the card opens the portfolio.
 
