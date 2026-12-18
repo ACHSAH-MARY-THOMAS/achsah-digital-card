@@ -9,7 +9,7 @@ export function CardPage() {
   return (
     <>
       <main className="flex min-h-svh flex-col items-center justify-center gap-5 px-4 py-6 lg:flex-row lg:gap-16">
-        <FlipCard cardUrl={cardUrl} />
+        <FlipCard />
         <CardActions cardUrl={cardUrl} notify={notify} />
       </main>
       <div

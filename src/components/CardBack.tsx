@@ -1,4 +1,5 @@
 import { Globe, Mail } from 'lucide-react'
+import scanIt from '../assets/scan-it.png'
 import { profile } from '../config/profile'
 import { LinkedInIcon } from './LinkedInIcon'
 import { QrTile } from './QrTile'
@@ -53,7 +54,19 @@ export function CardBack() {
         <div className="w-[46%] shrink-0">
           <QrTile url={profile.portfolio} label="QR code that opens Achsah's portfolio" />
         </div>
-        <p className="text-lg leading-snug font-bold text-balance">Scan to see my portfolio</p>
+        <div className="min-w-0 flex-1">
+          <p className="text-center text-lg leading-snug font-bold">My portfolio</p>
+          <img
+            src={scanIt}
+            alt="Scan it!"
+            width={320}
+            height={234}
+            draggable={false}
+            // Turned so the arrow points at the QR code. The clip hides a stray
+            // mark along the image's bottom edge.
+            className="mt-3 h-auto w-full max-w-36 rotate-[14deg] [clip-path:inset(0_0_2.5%_0)]"
+          />
+        </div>
       </div>
     </div>
   )

@@ -86,7 +86,7 @@ export function CardActions({ cardUrl, notify }: Props) {
       </a>
       <button type="button" className={secondary} onClick={downloadQr}>
         <Download aria-hidden className={icon} />
-        Download QR
+        Download card QR
       </button>
       <button type="button" className={secondary} onClick={() => copy(profile.email, 'Email address copied')}>
         <Copy aria-hidden className={icon} />
