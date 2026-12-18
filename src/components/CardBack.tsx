@@ -31,7 +31,7 @@ export function CardBack() {
               <Icon className="size-5 shrink-0 text-sky" />
               <span className="min-w-0">
                 <span className="block text-xs text-white/70">{label}</span>
-                <span className="block text-sm font-medium break-words">{text}</span>
+                <span className="block text-[clamp(0.8rem,4vw,0.875rem)] font-medium break-words">{text}</span>
               </span>
             </a>
           </li>
