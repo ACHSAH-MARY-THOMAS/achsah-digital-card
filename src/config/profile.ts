@@ -8,7 +8,6 @@ export const profile = {
   email: 'achsahmarythomas09@gmail.com',
   portfolio: 'https://achsah-portfolio.vercel.app/',
   linkedin: 'https://www.linkedin.com/in/achsahmarythomas',
-  technologies: ['Python', 'Django', 'Flutter', 'AI/ML'],
   /** Where this site is deployed. The permanent QR code is built from it. */
   siteUrl: 'https://achsah-digital-card.vercel.app/',
 }
