@@ -86,7 +86,7 @@
 
   @media (width >= 40rem) {
     .card-size {
-      width: clamp(36rem, (100svh - 11.5rem) * 1.563, 64rem);
+      width: clamp(36rem, (100svh - 6.5rem) * 1.563, 64rem);
       max-width: 100%;
     }
     .card-inner {

@@ -6,6 +6,8 @@ A two-sided digital business card, opened from one permanent QR code.
 2. `/card` is the business card. Click or swipe to flip it.
 3. The QR code on the card opens the portfolio.
 
+`achsah-digital-card-qr.png` is the permanent QR code as an image, for sharing and printing.
+
 Built with React, TypeScript, Vite, Tailwind CSS and qrcode.react.
 
 ```sh
